@@ -1,0 +1,20 @@
+name: NeoView Build
+
+# NeoView: build the fork with RustDesk's own (unmodified) flutter-build workflow.
+# The fork's default GITHUB_TOKEN is read-only and that setting is locked, so this
+# caller grants write access explicitly: the build jobs need it to create the
+# release and upload the installers.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    uses: ./.github/workflows/flutter-build.yml
+    secrets: inherit
+    with:
+      upload-artifact: true
+      upload-tag: "neoview-nightly"
