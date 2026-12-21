@@ -13,6 +13,7 @@ import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 import 'package:window_manager/window_manager.dart';
 import 'package:flutter_hbb/models/peer_model.dart';
+import 'package:flutter_hbb/neoview/tailscale_devices_panel.dart';
 
 import '../../common.dart';
 import '../../common/formatter/id_formatter.dart';
@@ -311,7 +312,7 @@ class _ConnectionPageState extends State<ConnectionPage>
           children: [
             Row(
               children: [
-                Flexible(child: _buildRemoteIDTextField(context)),
+                Expanded(child: NeoIdBoxWithDevices(idBox: _buildRemoteIDTextField(context))),
               ],
             ).marginOnly(top: 22),
             SizedBox(height: 12),
